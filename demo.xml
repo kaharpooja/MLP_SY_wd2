@@ -1,0 +1,19 @@
+<!-- <?xml version="1.0" encoding="UTF-8" ?> -->
+<!-- <employee>
+<empno>101</empno>
+<empname>Hiya</empname>
+<salary>12000</salary>
+</employee> -->
+
+<!-- XML Attribute value must be single quote or double quote
+Duplicate entry are not allowed in attribute
+Attribute order must is not important in element
+ -->
+
+<person>
+<name> prakash </name>
+<age> his age is < 18</age>
+<!-- <age>His Age is &lt; 18</age> -->
+</person>
+
+<!-- entities reference &lt -->

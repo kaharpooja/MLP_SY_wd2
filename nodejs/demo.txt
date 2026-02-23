@@ -1,0 +1,32 @@
+for Node Version 
+node -V
+
+for check npm package
+npm - v
+
+REPL Environment - use for testing purpose.
+
+R -Read operation
+E - Eval
+P - print
+L- Loop
+
+How to work using cmd
+open command prompt and simply type there 
+node and press enter.
+
+to run node programme
+node <file_name>.js OR node <file_name>
+
+for use application 3 module are there
+1. Core module
+    Fs module - for read and write file.
+    -- FS,HTTP- SERVER CREATION , OS- ACCESS OS DATA,PRE MEMEORY , RAM SIZE,HOME DIRECORY,PATH
+2. Custom module
+3. npm module
+
+
+Synchronous
+1 2 3 4
+ASynchronous
+1 2 3 4 

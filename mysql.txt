@@ -1,0 +1,442 @@
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| boat               |
+| bookl              |
+| crm                |
+| demo               |
+| demo1              |
+| demo2              |
+| expenseman         |
+| information_schema |
+| ivan               |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+12 rows in set (0.05 sec)
+
+mysql> create database demo;
+ERROR 1007 (HY000): Can't create database 'demo'; database exists
+mysql> create database demo112;
+Query OK, 1 row affected (0.04 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| boat               |
+| bookl              |
+| crm                |
+| demo               |
+| demo1              |
+| demo112            |
+| demo2              |
+| expenseman         |
+| information_schema |
+| ivan               |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+13 rows in set (0.00 sec)
+
+mysql> use demo112;
+Database changed
+mysql> create table stud_info (stud_id int,stud_name varchar(20),stud_add varchar(50),mono varchar(11));
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> show tables;
++-------------------+
+| Tables_in_demo112 |
++-------------------+
+| stud_info         |
++-------------------+
+1 row in set (0.02 sec)
+
+mysql> desc stud_info;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| stud_id   | int         | YES  |     | NULL    |       |
+| stud_name | varchar(20) | YES  |     | NULL    |       |
+| stud_add  | varchar(50) | YES  |     | NULL    |       |
+| mono      | varchar(11) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+4 rows in set (0.02 sec)
+
+mysql> create table stud_info1 stud_id int,stud_name varchar(20),stud_add varchar(50),mono varchar(11);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'stud_id int,stud_name varchar(20),stud_add varchar(50),mono varchar(11)' at line 1
+mysql> create table stud_info1 (stud_id int,stud_name varchar(20),stud_add varchar(50),mono varchar(11));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> show tables;
++-------------------+
+| Tables_in_demo112 |
++-------------------+
+| stud_info         |
+| stud_info1        |
++-------------------+
+2 rows in set (0.00 sec)
+
+mysql> drop stud_info1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'stud_info1' at line 1
+mysql> drop table stud_info1;
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> desc stud_info;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| stud_id   | int         | YES  |     | NULL    |       |
+| stud_name | varchar(20) | YES  |     | NULL    |       |
+| stud_add  | varchar(50) | YES  |     | NULL    |       |
+| mono      | varchar(11) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+mysql> insert into stud_info values(1,priya,athwa,2345);
+ERROR 1054 (42S22): Unknown column 'priya' in 'field list'
+mysql> insert into stud_info values(1,'priya',"athwa",2345);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select * from stud_info;
++---------+-----------+----------+------+
+| stud_id | stud_name | stud_add | mono |
++---------+-----------+----------+------+
+|       1 | priya     | athwa    | 2345 |
++---------+-----------+----------+------+
+1 row in set (0.01 sec)
+
+mysql> insert into stud_info values(1,'priya',"athwa",2345),;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> insert into stud_info values(1,'priya',"athwa",2345),
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> insert into stud_info values(1,'priya',"athwa",2345);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from stud_info;
++---------+-----------+----------+------+
+| stud_id | stud_name | stud_add | mono |
++---------+-----------+----------+------+
+|       1 | priya     | athwa    | 2345 |
+|       1 | priya     | athwa    | 2345 |
++---------+-----------+----------+------+
+2 rows in set (0.00 sec)
+
+mysql> insert into stud_info values(1,'priya',"athwa",2345),
+    -> (2,'riya',"ved","45678"),(3,'jiya','nanpura',4578);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from stud_info;
++---------+-----------+----------+-------+
+| stud_id | stud_name | stud_add | mono  |
++---------+-----------+----------+-------+
+|       1 | priya     | athwa    | 2345  |
+|       1 | priya     | athwa    | 2345  |
+|       1 | priya     | athwa    | 2345  |
+|       2 | riya      | ved      | 45678 |
+|       3 | jiya      | nanpura  | 4578  |
++---------+-----------+----------+-------+
+5 rows in set (0.00 sec)
+
+mysql> desc stud_info;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| stud_id   | int         | YES  |     | NULL    |       |
+| stud_name | varchar(20) | YES  |     | NULL    |       |
+| stud_add  | varchar(50) | YES  |     | NULL    |       |
+| mono      | varchar(11) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> insert into stud_info values(1,'priya',"athwa",p345),
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> insert into stud_info values(1,'priya',"athwa",p345);
+ERROR 1054 (42S22): Unknown column 'p345' in 'field list'
+mysql> insert into stud_info values(1,'priya',"athwa",'p345');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from stud_info;
++---------+-----------+----------+-------+
+| stud_id | stud_name | stud_add | mono  |
++---------+-----------+----------+-------+
+|       1 | priya     | athwa    | 2345  |
+|       1 | priya     | athwa    | 2345  |
+|       1 | priya     | athwa    | 2345  |
+|       2 | riya      | ved      | 45678 |
+|       3 | jiya      | nanpura  | 4578  |
+|       1 | priya     | athwa    | p345  |
++---------+-----------+----------+-------+
+6 rows in set (0.00 sec)
+
+mysql> delete from stud_info where mono='p345';
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from stud_info;
++---------+-----------+----------+-------+
+| stud_id | stud_name | stud_add | mono  |
++---------+-----------+----------+-------+
+|       1 | priya     | athwa    | 2345  |
+|       1 | priya     | athwa    | 2345  |
+|       1 | priya     | athwa    | 2345  |
+|       2 | riya      | ved      | 45678 |
+|       3 | jiya      | nanpura  | 4578  |
++---------+-----------+----------+-------+
+5 rows in set (0.00 sec)
+
+mysql> update table stud_info set stud_name="siya" where stud_id=1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table stud_info set stud_name="siya" where stud_id=1' at line 1
+mysql> update stud_info set stud_name="siya" where stud_id=1;
+Query OK, 3 rows affected (0.01 sec)
+Rows matched: 3  Changed: 3  Warnings: 0
+
+mysql> select * from stud_info;
++---------+-----------+----------+-------+
+| stud_id | stud_name | stud_add | mono  |
++---------+-----------+----------+-------+
+|       1 | siya      | athwa    | 2345  |
+|       1 | siya      | athwa    | 2345  |
+|       1 | siya      | athwa    | 2345  |
+|       2 | riya      | ved      | 45678 |
+|       3 | jiya      | nanpura  | 4578  |
++---------+-----------+----------+-------+
+5 rows in set (0.00 sec)
+
+mysql> update stud_info set stud_name="karan",stud_add="vesu" where stud_id=2;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from stud_info;
++---------+-----------+----------+-------+
+| stud_id | stud_name | stud_add | mono  |
++---------+-----------+----------+-------+
+|       1 | siya      | athwa    | 2345  |
+|       1 | siya      | athwa    | 2345  |
+|       1 | siya      | athwa    | 2345  |
+|       2 | karan     | vesu     | 45678 |
+|       3 | jiya      | nanpura  | 4578  |
++---------+-----------+----------+-------+
+5 rows in set (0.00 sec)
+
+mysql> create table Book_mst(book_no int primary key,book_name varchar(50),
+    -> author varchar(50),publisher varchar(50),purchase_date date,no_of_copy varchar(50));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> desc Book_mst;
++---------------+-------------+------+-----+---------+-------+
+| Field         | Type        | Null | Key | Default | Extra |
++---------------+-------------+------+-----+---------+-------+
+| book_no       | int         | NO   | PRI | NULL    |       |
+| book_name     | varchar(50) | YES  |     | NULL    |       |
+| author        | varchar(50) | YES  |     | NULL    |       |
+| publisher     | varchar(50) | YES  |     | NULL    |       |
+| purchase_date | date        | YES  |     | NULL    |       |
+| no_of_copy    | varchar(50) | YES  |     | NULL    |       |
++---------------+-------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> insert into Book_mst values(1001,'Software Analysis','Dennis',
+    -> 'Pearse Education','2025-03-12',15);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into Book_mst values(1002,'Software System','Ritchie',
+    -> 'Pearse Education','2025-2-1',12);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from stud_info;
++---------+-----------+----------+-------+
+| stud_id | stud_name | stud_add | mono  |
++---------+-----------+----------+-------+
+|       1 | siya      | athwa    | 2345  |
+|       1 | siya      | athwa    | 2345  |
+|       1 | siya      | athwa    | 2345  |
+|       2 | karan     | vesu     | 45678 |
+|       3 | jiya      | nanpura  | 4578  |
++---------+-----------+----------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select * from Book_mst;
++---------+-------------------+---------+------------------+---------------+------------+
+| book_no | book_name         | author  | publisher        | purchase_date | no_of_copy |
++---------+-------------------+---------+------------------+---------------+------------+
+|    1001 | Software Analysis | Dennis  | Pearse Education | 2025-03-12    | 15         |
+|    1002 | Software System   | Ritchie | Pearse Education | 2025-02-01    | 12         |
++---------+-------------------+---------+------------------+---------------+------------+
+2 rows in set (0.01 sec)
+
+mysql> insert into Book_mst values(1003,'C Fundamental','Bala Guru',
+    -> 'Garvit Institue','2025-03-25',5);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Book_mst values(1004,'System Analysis','Amit',
+    -> 'Pearse Education','2024-03-15',25);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from Book_mst;
++---------+-------------------+-----------+------------------+---------------+------------+
+| book_no | book_name         | author    | publisher        | purchase_date | no_of_copy |
++---------+-------------------+-----------+------------------+---------------+------------+
+|    1001 | Software Analysis | Dennis    | Pearse Education | 2025-03-12    | 15         |
+|    1002 | Software System   | Ritchie   | Pearse Education | 2025-02-01    | 12         |
+|    1003 | C Fundamental     | Bala Guru | Garvit Institue  | 2025-03-25    | 5          |
+|    1004 | System Analysis   | Amit      | Pearse Education | 2024-03-15    | 25         |
++---------+-------------------+-----------+------------------+---------------+------------+
+4 rows in set (0.00 sec)
+
+mysql> insert into Book_mst values(1005,'Machine Learning','Galvin',
+    -> 'Pearse Education','2024-01-15',2);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from Book_mst;
++---------+-------------------+-----------+------------------+---------------+------------+
+| book_no | book_name         | author    | publisher        | purchase_date | no_of_copy |
++---------+-------------------+-----------+------------------+---------------+------------+
+|    1001 | Software Analysis | Dennis    | Pearse Education | 2025-03-12    | 15         |
+|    1002 | Software System   | Ritchie   | Pearse Education | 2025-02-01    | 12         |
+|    1003 | C Fundamental     | Bala Guru | Garvit Institue  | 2025-03-25    | 5          |
+|    1004 | System Analysis   | Amit      | Pearse Education | 2024-03-15    | 25         |
+|    1005 | Machine Learning  | Galvin    | Pearse Education | 2024-01-15    | 2          |
++---------+-------------------+-----------+------------------+---------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select book_name where publisher='Pearse Education';
+ERROR 1054 (42S22): Unknown column 'book_name' in 'field list'
+mysql> select book_name from Book_mst where publisher='Pearse Education';
++-------------------+
+| book_name         |
++-------------------+
+| Software Analysis |
+| Software System   |
+| System Analysis   |
+| Machine Learning  |
++-------------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from Book_mst where publisher='Pearse Education';
++---------+-------------------+---------+------------------+---------------+------------+
+| book_no | book_name         | author  | publisher        | purchase_date | no_of_copy |
++---------+-------------------+---------+------------------+---------------+------------+
+|    1001 | Software Analysis | Dennis  | Pearse Education | 2025-03-12    | 15         |
+|    1002 | Software System   | Ritchie | Pearse Education | 2025-02-01    | 12         |
+|    1004 | System Analysis   | Amit    | Pearse Education | 2024-03-15    | 25         |
+|    1005 | Machine Learning  | Galvin  | Pearse Education | 2024-01-15    | 2          |
++---------+-------------------+---------+------------------+---------------+------------+
+4 rows in set (0.00 sec)
+
+mysql> select book_name from Book_mst where publisher='Pearse Education';
++-------------------+
+| book_name         |
++-------------------+
+| Software Analysis |
+| Software System   |
+| System Analysis   |
+| Machine Learning  |
++-------------------+
+4 rows in set (0.00 sec)
+
+mysql> select book_name,publisher from Book_mst where publisher='Pearse Education';
++-------------------+------------------+
+| book_name         | publisher        |
++-------------------+------------------+
+| Software Analysis | Pearse Education |
+| Software System   | Pearse Education |
+| System Analysis   | Pearse Education |
+| Machine Learning  | Pearse Education |
++-------------------+------------------+
+4 rows in set (0.00 sec)
+
+mysql> select book_name from Book_mst where book_name like 's%';
++-------------------+
+| book_name         |
++-------------------+
+| Software Analysis |
+| Software System   |
+| System Analysis   |
++-------------------+
+3 rows in set (0.01 sec)
+
+mysql> select * from Book_mst;
++---------+-------------------+-----------+------------------+---------------+------------+
+| book_no | book_name         | author    | publisher        | purchase_date | no_of_copy |
++---------+-------------------+-----------+------------------+---------------+------------+
+|    1001 | Software Analysis | Dennis    | Pearse Education | 2025-03-12    | 15         |
+|    1002 | Software System   | Ritchie   | Pearse Education | 2025-02-01    | 12         |
+|    1003 | C Fundamental     | Bala Guru | Garvit Institue  | 2025-03-25    | 5          |
+|    1004 | System Analysis   | Amit      | Pearse Education | 2024-03-15    | 25         |
+|    1005 | Machine Learning  | Galvin    | Pearse Education | 2024-01-15    | 2          |
++---------+-------------------+-----------+------------------+---------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from Book_mst where no_of_copy>10;
++---------+-------------------+---------+------------------+---------------+------------+
+| book_no | book_name         | author  | publisher        | purchase_date | no_of_copy |
++---------+-------------------+---------+------------------+---------------+------------+
+|    1001 | Software Analysis | Dennis  | Pearse Education | 2025-03-12    | 15         |
+|    1002 | Software System   | Ritchie | Pearse Education | 2025-02-01    | 12         |
+|    1004 | System Analysis   | Amit    | Pearse Education | 2024-03-15    | 25         |
++---------+-------------------+---------+------------------+---------------+------------+
+3 rows in set (0.01 sec)
+
+mysql> select * from Book_mst;
++---------+-------------------+-----------+------------------+---------------+------------+
+| book_no | book_name         | author    | publisher        | purchase_date | no_of_copy |
++---------+-------------------+-----------+------------------+---------------+------------+
+|    1001 | Software Analysis | Dennis    | Pearse Education | 2025-03-12    | 15         |
+|    1002 | Software System   | Ritchie   | Pearse Education | 2025-02-01    | 12         |
+|    1003 | C Fundamental     | Bala Guru | Garvit Institue  | 2025-03-25    | 5          |
+|    1004 | System Analysis   | Amit      | Pearse Education | 2024-03-15    | 25         |
+|    1005 | Machine Learning  | Galvin    | Pearse Education | 2024-01-15    | 2          |
++---------+-------------------+-----------+------------------+---------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from Book_mst where purchase_date between '2024-03-01' AND '2025-03-25';
++---------+-------------------+-----------+------------------+---------------+------------+
+| book_no | book_name         | author    | publisher        | purchase_date | no_of_copy |
++---------+-------------------+-----------+------------------+---------------+------------+
+|    1001 | Software Analysis | Dennis    | Pearse Education | 2025-03-12    | 15         |
+|    1002 | Software System   | Ritchie   | Pearse Education | 2025-02-01    | 12         |
+|    1003 | C Fundamental     | Bala Guru | Garvit Institue  | 2025-03-25    | 5          |
+|    1004 | System Analysis   | Amit      | Pearse Education | 2024-03-15    | 25         |
++---------+-------------------+-----------+------------------+---------------+------------+
+4 rows in set (0.01 sec)
+
+mysql> select * from Book_mst where purchase_date ='2024-03-01';
+Empty set (0.01 sec)
+
+mysql> select * from Book_mst where purchase_date ='2024-03-15';
++---------+-----------------+--------+------------------+---------------+------------+
+| book_no | book_name       | author | publisher        | purchase_date | no_of_copy |
++---------+-----------------+--------+------------------+---------------+------------+
+|    1004 | System Analysis | Amit   | Pearse Education | 2024-03-15    | 25         |
++---------+-----------------+--------+------------------+---------------+------------+
+1 row in set (0.00 sec)
+
+mysql> select book_name from Book_mst where purchase_date between '2024-03-01' AND '2025-03-25';
++-------------------+
+| book_name         |
++-------------------+
+| Software Analysis |
+| Software System   |
+| C Fundamental     |
+| System Analysis   |
++-------------------+
+4 rows in set (0.00 sec)
+
+mysql> select book_name,purchase_date from Book_mst where purchase_date between '2024-03-01' AND '2025-03-25';
++-------------------+---------------+
+| book_name         | purchase_date |
++-------------------+---------------+
+| Software Analysis | 2025-03-12    |
+| Software System   | 2025-02-01    |
+| C Fundamental     | 2025-03-25    |
+| System Analysis   | 2024-03-15    |
++-------------------+---------------+
+4 rows in set (0.00 sec)
+
+mysql>

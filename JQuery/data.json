@@ -1,0 +1,13 @@
+{
+    "name": "xyz",
+    "phone": "123456",
+    "course": [
+        "c",
+        "cPP",
+        "JAVA"
+    ],
+    "address": {
+        "city": "surat",
+        "pincode": 123456
+    }
+}

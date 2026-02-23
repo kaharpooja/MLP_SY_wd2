@@ -1,0 +1,10 @@
+1. jQuery is a java script library.
+2. Write Less do more code.
+3. jQuery greatly simplifies javascript programming.
+4. The purpose of jQuery is to make it much easier to use javascript on your website.
+5. jQuery takes a lot of common tasks that require many line of javascript code to accomplish,
+and wrap them into methods that you can call with a single line of code.
+
+*purpose of jQuery:-
+(a) Simplify HTML DOM tree travarsal and manipulation, as well as event handling, css animation, and Ajax.
+(b) Query will run exactly same in all main browser.

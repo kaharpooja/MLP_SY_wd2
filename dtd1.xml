@@ -1,0 +1,12 @@
+<!Doctype employee[
+<!Element employee (empno,empname,empsalary)>
+<!Element empno(#PCDATA)>
+<!Element empname(#PCDATA)>
+<!Element empsalary(#PCDATA)>
+]>
+
+<employee>
+<empno>101</empno>
+<empname>Priya</empname>
+<empsalary>50000</empsalary>
+</employee>

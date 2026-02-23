@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function func() {
+            // alert("hiii");
+            // console.log("hii")
+            var request = new XMLHttpRequest()
+            request.open("GET", "data.json");
+            request.onreadystatechange = function () {
+                // console.log("heloo"); 
+                if (this.readyState == 4 && this.status == 200) {
+                    // console.log(this.responseText);
+                    // console.log("hiii");
+                    document.getElementById('con').innerHTML = this.responseText;
+                }
+            };
+            request.send();
+        }
+    </script>
+</head>
+
+<body>
+
+    <h1>About Ajax</h1>
+    <p>We are learning Ajax</p>
+    <button onclick="func()">Click</button>
+    <div id="con"></div>
+
+
+</body>
+
+</html>

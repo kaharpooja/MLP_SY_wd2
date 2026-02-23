@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function func() {
+            var a = new XMLHttpRequest;
+            a.open("GET", "data.json");
+            a.onreadystatechange = function () {
+                if (this.readyState == 4 && this.status == 200) {
+                    console.log(this.responseText);
+                    document.getElementById('container').innerHTML = this.responseText;
+                }
+            }
+            a.send();
+        }
+    </script>
+</head>
+
+<body>
+    <h1>AJAX TUtorial</h1>
+    <a href="demo.html">Load ME</a><br><br>
+    <button onclick="func()">click me</button>
+    <div id="container"></div>
+</body>
+
+</html>

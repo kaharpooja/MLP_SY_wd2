@@ -1,0 +1,13 @@
+well formed xml rules
+1.xml has a prolog
+2.xml must be mantain unique root element
+3.must be closing tag for all opening tag
+4.all xml element we can write with proper case(Because xml element are case sensitive)
+5.all the attributes value we can enclose with eighter single or double quote
+6.In the place some special charcters we can an Entity references.
+
+
+* DTD
+DTD --> Document Type defination
+DTD --> is a xml Technique used to define the structure of a xml document
+DTD --> is a text based document with .dtd extension
